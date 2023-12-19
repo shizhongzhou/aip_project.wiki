@@ -117,8 +117,6 @@ cdata = [
     xx = x
     yy = y
     while True:
-        # 从最上边的棋子开始检查，记录颜色相同得棋子数量
-        # 先找到最同一条线上最上边的同色棋子
         if xx == 0:
             if alist[xx][yy] != alist[x][y]:
                 xx += 1
@@ -141,8 +139,6 @@ cdata = [
             num += 1
     if num >= 5:
         win(wb1, screen)
-    # 从最边的棋子开始检查，记录颜色相同得棋子数量
-    # 先找到最同一条线上最左边的同色棋子
     xx = x
     yy = y
     while True:
@@ -169,10 +165,6 @@ cdata = [
             num += 1
     if num >= 5:
         win(wb1, screen)
-
-    # 从左上方的棋子开始检查，记录颜色相同得棋子数量
-
-    # 先找到最同一条线上左上方的同色棋子
     xx = x
     yy = y
     while True:
@@ -212,10 +204,6 @@ cdata = [
             num += 1
     if num >= 5:
         win(wb1, screen)
-
-    # 从右上方的棋子开始检查，记录颜色相同得棋子数量
-
-    # 先找到最同一条线上右上方的同色棋子
     xx = x
     yy = y
     while True:
