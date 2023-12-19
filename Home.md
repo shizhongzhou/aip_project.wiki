@@ -113,4 +113,173 @@ cdata = [
 Если на всей  доске не найдено ни одной позиции, функция возвращает False, указывая на неудачу.
 
 Этот код реализует простую логику игры  с искусственным интеллектом, выполняя поиск по всей  доске и пробуя разные позиции и уровни, чтобы найти подходящую позицию для игры . Если подходящая позиция не может быть найдена, для игры случайным образом выбирается открытая позиция.
+1. def check(x, y, wb1,screen):
+    xx = x
+    yy = y
+    while True:
+        # 从最上边的棋子开始检查，记录颜色相同得棋子数量
+        # 先找到最同一条线上最上边的同色棋子
+        if xx == 0:
+            if alist[xx][yy] != alist[x][y]:
+                xx += 1
+            break
+        elif alist[xx][yy] != alist[x][y]:
+            xx += 1
+            break
+        else:
+            xx -= 1
+    num = 0
+    while True:
+        if xx == 18:
+            if alist[xx][yy] == alist[x][y]:
+                num += 1
+            break
+        elif alist[xx][yy] != alist[x][y]:
+            break
+        else:
+            xx += 1
+            num += 1
+    if num >= 5:
+        win(wb1, screen)
+    # 从最边的棋子开始检查，记录颜色相同得棋子数量
+    # 先找到最同一条线上最左边的同色棋子
+    xx = x
+    yy = y
+    while True:
+        if yy == 0:
+            if alist[xx][yy] != alist[x][y]:
+                yy += 1
 
+            break
+        elif alist[xx][yy] != alist[x][y]:
+            yy += 1
+            break
+        else:
+            yy -= 1
+    num = 0
+    while True:
+        if yy == 18:
+            if alist[xx][yy] == alist[x][y]:
+                num += 1
+            break
+        elif alist[xx][yy] != alist[x][y]:
+            break
+        else:
+            yy += 1
+            num += 1
+    if num >= 5:
+        win(wb1, screen)
+
+    # 从左上方的棋子开始检查，记录颜色相同得棋子数量
+
+    # 先找到最同一条线上左上方的同色棋子
+    xx = x
+    yy = y
+    while True:
+        if xx == 0:
+            if alist[xx][yy] != alist[x][y]:
+                xx += 1
+                yy += 1
+            break
+        elif yy == 0:
+            if alist[xx][yy] != alist[x][y]:
+                xx += 1
+                yy += 1
+            break
+        elif alist[xx][yy] != alist[x][y]:
+            xx += 1
+            yy += 1
+            break
+        else:
+            xx -= 1
+            yy -= 1
+    num = 0
+    while True:
+        if xx == 18:
+            if alist[xx][yy] == alist[x][y]:
+                num += 1
+
+            break
+        elif yy == 18:
+            if alist[xx][yy] == alist[x][y]:
+                num += 1
+            break
+        elif alist[xx][yy] != alist[x][y]:
+            break
+        else:
+            xx += 1
+            yy += 1
+            num += 1
+    if num >= 5:
+        win(wb1, screen)
+
+    # 从右上方的棋子开始检查，记录颜色相同得棋子数量
+
+    # 先找到最同一条线上右上方的同色棋子
+    xx = x
+    yy = y
+    while True:
+        if xx == 0:
+            if alist[xx][yy] != alist[x][y]:
+                xx += 1
+                yy -= 1
+            break
+        elif yy == 18:
+            if alist[xx][yy] != alist[x][y]:
+                xx += 1
+                yy -= 1
+            break
+        elif alist[xx][yy] != alist[x][y]:
+            xx += 1
+            yy -= 1
+            break
+        else:
+            xx -= 1
+            yy += 1
+    num = 0
+    while True:
+        if xx == 18:
+            if alist[xx][yy] == alist[x][y]:
+                num += 1
+            break
+        elif yy == 0:
+            if alist[xx][yy] == alist[x][y]:
+                num += 1
+            break
+        elif alist[xx][yy] != alist[x][y]:
+            break
+        else:
+            xx += 1
+            yy -= 1
+            num += 1
+    if num >= 5:
+        win(wb1, screen)
+
+
+def win(wb1,screen):
+    font = pygame.font.Font(None, 70)
+    text = font.render(f"{wb1} won", True, (255, 255, 255))
+    screen.blit(text, ((655 - text.get_width()) / 2, (665 - text.get_height()) / 2))
+    pygame.display.update()
+
+    while True:
+        for event in pygame.event.get():
+            if event.type == pygame.QUIT:
+                pygame.quit()
+                sys.exit()
+            if event.type == pygame.MOUSEBUTTONDOWN:
+                init()
+                text = font.render("Start the game", True, (255, 255, 255))
+                screen.blit(text, ((655 - text.get_width()) / 2, (665 - text.get_height()) / 2))
+                pygame.display.update()
+                pygame.time.wait(500)
+                init()
+                do("black")
+Этот код представляет собой функцию, проверяющую условия победы в игре. Он принимает четыре параметра: x и y — координаты текущей шахматной фигуры, wb1 — метка белой шахматной фигуры и screen — игровой экран.
+
+Функция сначала в цикле находит верхнюю или крайнюю левую шахматную фигуру того же цвета в той же строке, а затем продолжает цикл для записи количества шахматных фигур одного и того же цвета. Если число достигает 5 или более, это означает, что выигрывает фигура этого цвета.
+
+Далее функция аналогичным образом проверяет количество фигур одного цвета в левом верхнем и правом верхнем направлениях. Наконец, если количество фигур в любом направлении достигает 5 или более, вызывается функция win для обработки победы.
+
+
+В общем, этот код представляет собой функцию, которая проверяет условия победы в игре и определяет, выполняются ли условия победы, исходя из положения и цвета шахматных фигур.
